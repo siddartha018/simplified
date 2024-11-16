@@ -87,11 +87,11 @@ const LandingPage = () => {
         </div>
         
         <div className="hidden md:flex items-center gap-8">
-          <Link href="#" className="text-gray-700 hover:text-gray-900">Home</Link>
-          <Link href="#" className="text-gray-700 hover:text-gray-900">About Us</Link>
-          <Link href="#" className="text-gray-700 hover:text-gray-900">Resume</Link>
-          <Link href="#" className="text-gray-700 hover:text-gray-900">Events</Link>
-          <Link href="#" className="text-gray-700 hover:text-gray-900">Pricing</Link>
+          <Link href="/" className="text-gray-700 hover:text-gray-900">Home</Link>
+          <Link href="/pages/about" className="text-gray-700 hover:text-gray-900">About Us</Link>
+          <Link href="/pages/resume" className="text-gray-700 hover:text-gray-900">Resume</Link>
+          <Link href="/pages/event" className="text-gray-700 hover:text-gray-900">Events</Link>
+          <Link href="/pages/pricing" className="text-gray-700 hover:text-gray-900">Pricing</Link>
         </div>
 
         <div className="flex items-center gap-4">
