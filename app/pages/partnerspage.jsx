@@ -18,30 +18,7 @@ const industries = [
 export default function Component() {
   return (
     <section className="w-full">
-      {/* Partners Section */}
-      <div className="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16"
-        >
-          Trusted Partners
-        </motion.h2>
-        <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-5 items-center justify-items-center">
-          {[...Array(5)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="grayscale hover:grayscale-0 transition-all duration-300"
-            >
-              <div className="h-10 w-24 sm:h-12 sm:w-32 bg-gray-200 rounded" />
-            </motion.div>
-          ))}
-        </div>
-      </div>
+      
 
       {/* Industries Section */}
       <div className="bg-[#2B2D42] text-white py-16 sm:py-20">
@@ -97,7 +74,32 @@ export default function Component() {
                 </motion.div>
               ))}
             </div>
-          </div>
+            </div>
+            {/* Partners Section */}
+      <div className="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <motion.h2 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16"
+        >
+          Trusted Partners
+        </motion.h2>
+        <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-5 items-center justify-items-center">
+          {[...Array(5)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="grayscale hover:grayscale-0 transition-all duration-300"
+            >
+              <div className="h-10 w-24 sm:h-12 sm:w-32 bg-gray-200 rounded" />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+         
         </div>
       </div>
     </section>

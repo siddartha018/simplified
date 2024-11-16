@@ -1,135 +1,131 @@
 'use client';
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
-
-const testimonials = [
-  {
-    id: 1,
-    name: "Sarah Tyler",
-    role: "Marketing Manager",
-    image: "/placeholder.svg?height=400&width=400",
-    content: "Ocera offers an incredible range of courses that are both affordable and high-quality. The instructors are passionate and knowledgeable.",
-    rating: 4,
-  },
-  {
-    id: 2,
-    name: "James P. Gunn",
-    role: "Software Developer",
-    image: "/placeholder.svg?height=400&width=400",
-    content: "Ocera has surpassed all my expectations. The interactive lessons and engaging content kept me motivated throughout the course.",
-    rating: 4,
-  },
-  {
-    id: 3,
-    name: "Emily Chen",
-    role: "UX Designer",
-    image: "/placeholder.svg?height=400&width=400",
-    content: "The course material is well-structured and the platform is incredibly user-friendly. I've learned so much in such a short time.",
-    rating: 5,
-  },
-];
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Component() {
-  const [currentPage, setCurrentPage] = useState(0);
-  const itemsPerPage = 2;
-  const pageCount = Math.ceil(testimonials.length / itemsPerPage);
+  const [currentIndex, setCurrentIndex] = useState(1);
 
-  const nextPage = () => {
-    setCurrentPage((prev) => (prev + 1) % pageCount);
+  const testimonials = [
+    {
+      name: 'Jessica Davis',
+      role: 'Student',
+      image: '/placeholder.svg?height=100&width=100',
+      quote:
+        'An exceptional learning environment with top-notch faculty members opportunities for growth.',
+    },
+    {
+      name: 'Sarah Mitchell',
+      role: 'Student',
+      image: '/placeholder.svg?height=100&width=100',
+      quote:
+        'The university offers excellent academic programs, great facilities, supportive professors who truly care about students.',
+    },
+    {
+      name: 'Megan Wong',
+      role: 'Student',
+      image: '/placeholder.svg?height=100&width=100',
+      quote:
+        'Exceptional academic support and an inspiring environment that helps students reach their fullest potential.',
+    },
+  ];
+
+  const next = () => {
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
 
-  const prevPage = () => {
-    setCurrentPage((prev) => (prev - 1 + pageCount) % pageCount);
+  const prev = () => {
+    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
-
-  const currentTestimonials = testimonials.slice(
-    currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
-  );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FDF8F2] to-[#E8F4F0] py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <div className="text-sm font-medium tracking-wider text-gray-900 mb-4">
-            TESTIMONIALS
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-[#002E25]">
-            Our Most Satisfied Students
-          </h2>
-        </motion.div>
+    <div className="py-16 px-4">
+      <div className="max-w-4xl mx-auto text-center space-y-2">
+        <h2 className="text-[40px] font-bold text-[#333333]">Our Testimonial</h2>
+        <div className="space-y-1">
+          <p className="text-[#666666]">What Student Say About Our</p>
+          <p className="text-[#666666]">Online Education Course</p>
+        </div>
+      </div>
 
-        <div className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <AnimatePresence mode="wait">
-              {currentTestimonials.map((testimonial) => (
-                <motion.div
-                  key={testimonial.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <div className="bg-white rounded-2xl p-6 shadow-lg">
-                    <div className="flex items-start space-x-6">
-                      <div className="flex-shrink-0">
-                        <img
-                          src={testimonial.image}
-                          alt={testimonial.name}
-                          className="w-32 h-32 rounded-lg object-cover"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-1">
-                          {testimonial.name}
-                        </h3>
-                        <p className="text-gray-600 mb-4">{testimonial.role}</p>
-                        <p className="text-gray-800 mb-4 leading-relaxed">
-                          {testimonial.content}
-                        </p>
-                        <div className="flex items-center space-x-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`w-5 h-5 ${
-                                i < testimonial.rating
-                                  ? "text-yellow-400 fill-yellow-400"
-                                  : "text-gray-300"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+      <div className="mt-20 relative max-w-6xl mx-auto">
+        <div className="flex items-center justify-center gap-6">
+          <button
+            onClick={prev}
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-[#e6f0ff] hover:bg-[#d9e8ff] transition-colors"
+            aria-label="Previous testimonial"
+          >
+            <ChevronLeft className="w-6 h-6 text-[#333333]" />
+          </button>
+
+          <div className="flex gap-6 items-center">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={index}
+                className={`w-[400px] relative ${
+                  index === currentIndex
+                    ? 'bg-[#e6f0ff] scale-105 shadow-lg'
+                    : 'bg-white'
+                } rounded-2xl p-8`}
+                animate={{
+                  scale: index === currentIndex ? 1.05 : 1,
+                  opacity: index === currentIndex ? 1 : 0.7,
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                {index === currentIndex && (
+                  <>
+                    <div className="absolute -left-3 top-12 text-[#4dabf7] text-6xl">"</div>
+                    <div className="absolute -right-3 bottom-12 text-[#4dabf7] text-6xl">"</div>
+                  </>
+                )}
+                <div className="flex flex-col items-center gap-4">
+                  <img
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    className="w-20 h-20 rounded-full object-cover"
+                  />
+                  <div className="text-center">
+                    <h3 className="font-semibold text-[#333333]">{testimonial.name}</h3>
+                    <p className="text-sm text-[#666666]">{testimonial.role}</p>
                   </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+                  <div className="flex gap-1">
+                    {[...Array(5)].map((_, i) => (
+                      <svg
+                        key={i}
+                        className="w-5 h-5 text-[#4dabf7] fill-current"
+                        viewBox="0 0 20 20"
+                      >
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <p className="text-[#666666] text-center">{testimonial.quote}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
+          <button
+            onClick={next}
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-[#e6f0ff] hover:bg-[#d9e8ff] transition-colors"
+            aria-label="Next testimonial"
+          >
+            <ChevronRight className="w-6 h-6 text-[#333333]" />
+          </button>
+        </div>
 
-          <div className="flex justify-center items-center space-x-4 mt-12">
+        <div className="flex justify-center gap-3 mt-8">
+          {testimonials.map((_, index) => (
             <button
-              onClick={prevPage}
-              className="w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center text-gray-600 hover:border-gray-400 hover:text-gray-800 transition-colors"
-              aria-label="Previous testimonials"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button
-              onClick={nextPage}
-              className="w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center text-gray-600 hover:border-gray-400 hover:text-gray-800 transition-colors"
-              aria-label="Next testimonials"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </div>
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`w-12 h-2 rounded-full transition-colors ${
+                index === currentIndex ? 'bg-[#4dabf7]' : 'bg-[#e6f0ff]'
+              }`}
+              aria-label={`Go to testimonial ${index + 1}`}
+            />
+          ))}
         </div>
       </div>
     </div>
