@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from "framer-motion"
-
+import Image from "next/image"
 const industries = [
   { icon: "/icons/engineering.svg", label: "Engineering" },
   { icon: "/icons/mba.svg", label: "MBA" },
@@ -62,9 +62,11 @@ export default function Component() {
                   className="flex flex-col items-center text-center p-4 sm:p-8 group"
                 >
                   <div className="w-12 h-12 sm:w-16 sm:h-16 mb-3 sm:mb-4 flex items-center justify-center">
-                    <img 
+                    <Image 
                       src={item.icon} 
                       alt={`${item.label} icon`}
+                      width={48}
+                      height={48}
                       className="w-8 h-8 sm:w-12 sm:h-12 group-hover:brightness-125 transition-all duration-300"
                     />
                   </div>

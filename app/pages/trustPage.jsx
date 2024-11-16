@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronLeft, ChevronRight, Star, MessageCircle, Award, ArrowRight } from 'lucide-react'
-
+import Image from "next/image"
 const courses = [
   {
     id: 1,
@@ -110,9 +110,11 @@ export default function Component() {
                     >
                       <Card className="transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
                         <div className="relative">
-                          <img
+                          <Image
                             src={course.image}
                             alt="Course thumbnail"
+                            width={400}
+                            height={192}
                             className="w-full h-48 object-cover"
                           />
                           <div className="absolute top-4 left-4 flex gap-2">
@@ -264,9 +266,11 @@ export default function Component() {
               className="relative"
             >
               <Card className="overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105">
-                <img
+                <Image
                   src="/placeholder.svg?height=400&width=400"
                   alt="Course preview"
+                  width={400}
+                  height={192}
                   className="w-full h-48 object-cover"
                 />
                 <div className="p-6">

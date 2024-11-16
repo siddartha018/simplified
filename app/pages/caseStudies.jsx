@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { Plus } from 'lucide-react'
-
+import Image from "next/image"
 const caseStudies = [
   {
     id: 1,
@@ -88,9 +88,10 @@ export default function Component() {
               <Link href={`/case-studies/${study.slug}`}>
                 <div className="relative overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 group-hover:shadow-2xl h-[400px]">
                   <div className="h-full relative">
-                    <img
+                    <Image
                       src={study.image}
                       alt={study.title}
+                      fill
                       className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

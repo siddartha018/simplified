@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-
+import Image from "next/image"
 export default function Component() {
   const [currentIndex, setCurrentIndex] = useState(1);
 
@@ -76,15 +76,17 @@ export default function Component() {
               >
                 {index === currentIndex && (
                   <>
-                    <div className="absolute -left-3 top-12 text-[#4dabf7] text-6xl">"</div>
-                    <div className="absolute -right-3 bottom-12 text-[#4dabf7] text-6xl">"</div>
+                    <div className="absolute -left-3 top-12 text-[#4dabf7] text-6xl">&ldquo;</div>
+                    <div className="absolute -right-3 bottom-12 text-[#4dabf7] text-6xl">&rdquo;</div>
                   </>
                 )}
                 <div className="flex flex-col items-center gap-4">
-                  <img
+                  <Image
                     src={testimonial.image}
                     alt={testimonial.name}
-                    className="w-20 h-20 rounded-full object-cover"
+                    width={80}
+                    height={80}
+                    className="rounded-full object-cover"
                   />
                   <div className="text-center">
                     <h3 className="font-semibold text-[#333333]">{testimonial.name}</h3>
