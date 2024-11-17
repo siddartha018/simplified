@@ -98,10 +98,10 @@ const LandingPage = () => {
           <button className="p-2 hover:bg-gray-100 rounded-full">
             <Search className="w-5 h-5" />
           </button>
-          <button className="p-2 hover:bg-gray-100 rounded-full">
+          <button onClick={() => window.location.href = '/pages/contact'} className="p-2 hover:bg-gray-100 rounded-full">
             <Phone className="w-5 h-5" />
           </button>
-          <button className="px-6 py-2 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity">
+          <button onClick={() => window.location.href = '/pages/contact'} className="px-6 py-2 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity">
             Contact
           </button>
         </div>

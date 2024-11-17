@@ -69,6 +69,7 @@ export default function Component() {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 className="text-gray-700 hover:text-gray-900"
+                onClick={() => window.location.href = '/pages/contact'}
               >
                 <Phone className="w-5 h-5" />
               </motion.button>
@@ -76,6 +77,7 @@ export default function Component() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white px-6 py-2 rounded-full"
+                onClick={() => window.location.href = '/pages/contact'}
               >
                 Contact
               </motion.button>
