@@ -1,7 +1,10 @@
 'use client'
 
-import { motion } from "framer-motion"
+import React, { useEffect } from 'react'
+import { motion, useAnimation } from "framer-motion"
 import Image from "next/image"
+import { useInView } from 'react-intersection-observer'
+
 const industries = [
   { icon: "/icons/engineering.svg", label: "Engineering" },
   { icon: "/icons/mba.svg", label: "MBA" },
@@ -15,17 +18,35 @@ const industries = [
   { icon: "/icons/consultant.svg", label: "Consultant" },
 ]
 
-export default function Component() {
-  return (
-    <section className="w-full">
-      
+const partners = Array(10).fill('/placeholder.svg?height=48&width=120')
 
+export default function IndustriesAndPartners() {
+  const controls = useAnimation()
+  const [ref, inView] = useInView({
+    triggerOnce: false,
+    threshold: 0.1,
+  })
+
+  useEffect(() => {
+    if (inView) {
+      controls.start('visible')
+    } else {
+      controls.start('hidden')
+    }
+  }, [controls, inView])
+
+  return (
+    <section className="w-full" ref={ref}>
       {/* Industries Section */}
       <div className="bg-[#2B2D42] text-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            animate={controls}
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 },
+            }}
             transition={{ duration: 0.5 }}
             className="text-4xl sm:text-5xl font-bold text-center mb-12 sm:mb-20 max-w-4xl mx-auto leading-tight tracking-wide"
             style={{ fontFamily: 'Poppins, sans-serif' }}
@@ -55,10 +76,14 @@ export default function Component() {
               {industries.map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ scale: 1.05 }}
+                  initial="hidden"
+                  animate={controls}
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
+                  whileHover={{ scale: 1.05 }}
                   className="flex flex-col items-center text-center p-4 sm:p-8 group"
                 >
                   <div className="w-12 h-12 sm:w-16 sm:h-16 mb-3 sm:mb-4 flex items-center justify-center">
@@ -76,34 +101,12 @@ export default function Component() {
                 </motion.div>
               ))}
             </div>
-            </div>
-            {/* Partners Section */}
-      <div className="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16"
-        >
-          Trusted Partners
-        </motion.h2>
-        <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-5 items-center justify-items-center">
-          {[...Array(5)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="grayscale hover:grayscale-0 transition-all duration-300"
-            >
-              <div className="h-10 w-24 sm:h-12 sm:w-32 bg-gray-200 rounded" />
-            </motion.div>
-          ))}
+          </div>
         </div>
       </div>
-         
-        </div>
-      </div>
+
+     
     </section>
   )
 }
+

@@ -7,12 +7,16 @@ import Testimonials from "./pages/home/sections/testimonials";
 import FAQ from "./pages/home/sections/faq";
 import Counters from "./pages/home/sections/counters";
 import Footer from "./pages/home/sections/footer";
+import College from "./pages/home/sections/college"
+import Partner from "./pages/home/sections/partners"
 export default function Home1() {
   return (
    <div>
     <Home/>
     <Counters/>
+    <College/>
     <PartnersPage/>
+    <Partner/>
     <TrustPage/>
     <CaseStudies/>
     <Testimonials/>

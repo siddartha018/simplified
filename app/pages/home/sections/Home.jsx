@@ -1,7 +1,7 @@
 "use client"
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Phone, Search, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Phone, Search, Star, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -42,6 +42,7 @@ const LandingPage = () => {
   const [profession, setProfession] = useState("");
   const [professionIndex, setProfessionIndex] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     let timeout;
@@ -77,14 +78,24 @@ const LandingPage = () => {
     setCurrentCard((prev) => (prev - 1 + courseCards.length) % courseCards.length);
   };
 
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
   return (
     <div className="min-h-screen bg-[#EEF3FF]">
       {/* Navigation */}
       <nav className="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg" />
-          <span className="text-xl font-bold">AcoCV</span>
+        <div className="flex flex-col">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg" />
+            <div className="flex flex-col">
+              <span className="text-xl font-bold">AcoCV</span>
+              <span className="text-xs text-gray-500 -mt-1">by simpified</span>
+            </div>
+          </div>
         </div>
+      
         
         <div className="hidden md:flex items-center gap-8">
           <Link href="/" className="text-gray-700 hover:text-gray-900">Home</Link>
@@ -92,20 +103,51 @@ const LandingPage = () => {
           <Link href="/pages/resume" className="text-gray-700 hover:text-gray-900">Resume</Link>
           <Link href="/pages/event" className="text-gray-700 hover:text-gray-900">Events</Link>
           <Link href="/pages/pricing" className="text-gray-700 hover:text-gray-900">Pricing</Link>
+          <Link href="/pages/skillbank" className="text-gray-700 hover:text-gray-900">SkillBank</Link>
         </div>
 
         <div className="flex items-center gap-4">
-          <button className="p-2 hover:bg-gray-100 rounded-full">
+          {/* <button className="p-2 hover:bg-gray-100 rounded-full">
             <Search className="w-5 h-5" />
-          </button>
+          </button> */}
           <button onClick={() => window.location.href = '/pages/contact'} className="p-2 hover:bg-gray-100 rounded-full">
             <Phone className="w-5 h-5" />
           </button>
           <button onClick={() => window.location.href = '/pages/contact'} className="px-6 py-2 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity">
             Contact
           </button>
+          <button onClick={toggleSidebar} className="md:hidden p-2 hover:bg-gray-100 rounded-full">
+            <Menu className="w-5 h-5" />
+          </button>
         </div>
       </nav>
+
+      {/* Mobile Sidebar */}
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <motion.div
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'tween' }}
+            className="fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-50"
+          >
+            <div className="p-4">
+              <button onClick={toggleSidebar} className="mb-4">
+                <X className="w-6 h-6" />
+              </button>
+              <div className="flex flex-col gap-4">
+                <Link href="/" className="text-gray-700 hover:text-gray-900">Home</Link>
+                <Link href="/pages/about" className="text-gray-700 hover:text-gray-900">About Us</Link>
+                <Link href="/pages/resume" className="text-gray-700 hover:text-gray-900">Resume</Link>
+                <Link href="/pages/event" className="text-gray-700 hover:text-gray-900">Events</Link>
+                <Link href="/pages/pricing" className="text-gray-700 hover:text-gray-900">Pricing</Link>
+                <Link href="/pages/skillbank" className="text-gray-700 hover:text-gray-900">SkillBank</Link>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Hero Section */}
       <main className="px-6 py-12 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -251,7 +293,7 @@ const LandingPage = () => {
             rotate: { duration: 30, repeat: Infinity, ease: "linear" },
           }}
         >
-          <svg width="48" height="48" viewBox="0 0 24 24" className="text-green-500">
+          <svg width="48" height="48" viewBox="0 0 24 24" className="text-purple-500">
             <path
               d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"
               fill="currentColor"

@@ -14,6 +14,7 @@ const resume = () => {
     <div>
         <ResumeHeader/>
         <ResumeTemplate/>
+        
         <Interviewers/>
         <Features/>
         <Counters/>
