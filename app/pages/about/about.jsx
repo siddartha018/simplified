@@ -10,7 +10,7 @@ const about = () => {
         <AboutHeader/>
         <Impact/>
         <Values/>
-        <Experts/>
+        {/* <Experts/> */}
         <Footer/>
     </div>  
   )

@@ -9,6 +9,8 @@ import Counters from "./pages/home/sections/counters";
 import Footer from "./pages/home/sections/footer";
 import College from "./pages/home/sections/college"
 import Partner from "./pages/home/sections/partners"
+import  ValuesSection from "./pages/home/sections/aboutus"
+
 export default function Home1() {
   return (
    <div>
@@ -18,6 +20,7 @@ export default function Home1() {
     <PartnersPage/>
     <Partner/>
     <TrustPage/>
+    <ValuesSection/>
     <CaseStudies/>
     <Testimonials/>
     <FAQ/>

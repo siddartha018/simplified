@@ -2,28 +2,28 @@
 
 import { motion } from 'framer-motion'
 import { Users, Layout, BarChart, Users2 } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 
 const impactData = [
   {
     icon: Users,
-    number: '250+',
+    number: 250, // Changed to number for animation
     text: 'mentors & teachers',
   },
   {
     icon: Users2,
-    number: '10K+',
+    number: 10000, // Changed to number for animation
     text: 'students worldwide',
   },
   {
     icon: Layout,
-    number: '80K+',
+    number: 80000, // Changed to number for animation
     text: 'eye-catching templates',
   },
   {
     icon: BarChart,
-    number: '2.5K+',
+    number: 2500, // Changed to number for animation
     text: 'students community',
   },
 ]
@@ -36,6 +36,20 @@ const tabContent = {
 
 export default function Component() {
   const [activeTab, setActiveTab] = useState('Our Story')
+  const [animatedNumbers, setAnimatedNumbers] = useState(impactData.map(() => 0)); // State for animated numbers
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAnimatedNumbers((prev) => 
+        prev.map((num, index) => {
+          const target = impactData[index].number;
+          return num < target ? Math.min(num + Math.ceil(target / 100), target) : target; // Increment towards target
+        })
+      );
+    }, 50);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white font-['Inter'] p-8">
@@ -64,7 +78,7 @@ export default function Component() {
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                {item.number}
+                {animatedNumbers[index]}{/* Display animated number */}
               </motion.h3>
               <p className="text-gray-600">{item.text}</p>
             </motion.div>

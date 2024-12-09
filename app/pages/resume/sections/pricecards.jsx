@@ -67,8 +67,8 @@ export default function Component() {
               <motion.div
                 key={index}
                 className={`relative rounded-2xl overflow-hidden ${
-                  index === currentIndex ? "bg-blue-50 ring-2 ring-blue-500" : "bg-white"
-                } shadow-lg`}
+                  index === 1 ? "bg-blue-50 ring-2 ring-blue-500" : "bg-white"
+                } shadow-lg ${index === 1 ? "md:scale-125 z-10" : "scale-100"}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
@@ -163,12 +163,12 @@ export default function Component() {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
-                        index === currentIndex
+                        index === 1
                           ? "bg-blue-500 text-white hover:bg-blue-600"
                           : "text-blue-500 hover:text-blue-600"
                       }`}
                     >
-                      {index === currentIndex ? "Get Now" : "Learn More →"}
+                      {index === 1 ? "Get Now" : "Learn More →"}
                     </motion.button>
                   </div>
                 </div>

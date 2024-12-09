@@ -64,7 +64,7 @@ export default function Component() {
               >
                 Pricing
               </Link>
-              <Link href="/pages/skillbank" className="text-gray-700 hover:text-gray-900">SkillBank</Link>
+              {/* <Link href="/pages/skillbank" className="text-gray-700 hover:text-gray-900">SkillBank</Link> */}
             </div>
 
             {/* Right Side Icons and Button */}

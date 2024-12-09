@@ -65,24 +65,32 @@ const Card = ({ children, className }) => (
 )
 
 export default function Component() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [count, setCount] = useState(0)
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [count, setCount] = useState(0);
+  const [satisfaction, setSatisfaction] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCount(prevCount => (prevCount < 10000 ? prevCount + 100 : prevCount))
-    }, 50)
+    const countInterval = setInterval(() => {
+      setCount(prevCount => (prevCount < 10000 ? prevCount + 100 : prevCount));
+    }, 50);
 
-    return () => clearInterval(interval)
-  }, [])
+    const satisfactionInterval = setInterval(() => {
+      setSatisfaction(prevSatisfaction => (prevSatisfaction < 100 ? prevSatisfaction + 1 : prevSatisfaction));
+    }, 50);
+
+    return () => {
+      clearInterval(countInterval);
+      clearInterval(satisfactionInterval);
+    };
+  }, []);
 
   const nextSlide = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % courses.length)
-  }
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % courses.length);
+  };
 
   const prevSlide = () => {
-    setCurrentIndex((prevIndex) => (prevIndex - 1 + courses.length) % courses.length)
-  }
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + courses.length) % courses.length);
+  };
 
   return (
     <div className="w-full min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
@@ -93,8 +101,8 @@ export default function Component() {
             <div className="relative flex justify-center gap-6">
               <AnimatePresence initial={false}>
                 {[-1, 0, 1].map((offset) => {
-                  const index = (currentIndex + offset + courses.length) % courses.length
-                  const course = courses[index]
+                  const index = (currentIndex + offset + courses.length) % courses.length;
+                  const course = courses[index];
                   return (
                     <motion.div
                       key={course.id}
@@ -145,7 +153,7 @@ export default function Component() {
                         </div>
                       </Card>
                     </motion.div>
-                  )
+                  );
                 })}
               </AnimatePresence>
             </div>
@@ -174,6 +182,7 @@ export default function Component() {
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false }} // This allows the animation to trigger every time the section comes into view
               transition={{ duration: 0.5 }}
               className="text-center md:text-left"
             >
@@ -183,7 +192,8 @@ export default function Component() {
                 <motion.span 
                   className="text-6xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
                   initial={{ scale: 0.5 }}
-                  animate={{ scale: 1 }}
+                  whileInView={{ scale: 1 }} // Updated to trigger on scroll
+                  viewport={{ once: false }} // This allows the animation to trigger every time the section comes into view
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
                   {count.toLocaleString()}
@@ -194,6 +204,7 @@ export default function Component() {
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false }} // This allows the animation to trigger every time the section comes into view
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-center md:text-left"
             >
@@ -203,10 +214,11 @@ export default function Component() {
                 <motion.span 
                   className="text-6xl bg-gradient-to-r from-red-600 to-purple-600 bg-clip-text text-transparent"
                   initial={{ scale: 0.5 }}
-                  animate={{ scale: 1 }}
+                  whileInView={{ scale: 1 }} // Updated to trigger on scroll
+                  viewport={{ once: false }} // This allows the animation to trigger every time the section comes into view
                   transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                  100%
+                  {satisfaction}%
                 </motion.span>
               </h2>
               <p className="text-gray-600 uppercase">Satisfices Service</p>
@@ -215,77 +227,8 @@ export default function Component() {
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-100 to-purple-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Badge className="mb-6 bg-blue-500 text-white">WHY CHOOSE US</Badge>
-              <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                The Educational
-                <br />
-                Advantage Of AcoCV
-              </h2>
-              <p className="text-gray-600 mb-8">Create and sell online courses, build vibrant communities</p>
-              <div className="grid gap-4 mb-8">
-                <motion.div 
-                  className="flex items-center gap-4"
-                  whileHover={{ x: 10 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                >
-                  <MessageCircle className="w-5 h-5 text-blue-600" />
-                  <span className="font-medium">Online Chat</span>
-                </motion.div>
-                <motion.div 
-                  className="flex items-center gap-4"
-                  whileHover={{ x: 10 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                >
-                  <Award className="w-5 h-5 text-blue-600" />
-                  <span className="font-medium">Certificate Awarded</span>
-                </motion.div>
-              </div>
-              <div className="flex flex-wrap gap-4">
-                <Button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700">
-                  About Us
-                </Button>
-                <Button className="bg-white text-blue-600 hover:bg-blue-50 flex items-center gap-2">
-                  View Details
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative"
-            >
-              <Card className="overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105">
-                <Image
-                  src="/placeholder.svg?height=400&width=400"
-                  alt="Course preview"
-                  width={400}
-                  height={192}
-                  className="w-full h-48 object-cover"
-                />
-                <div className="p-6">
-                  <h3 className="text-sm font-semibold text-blue-600 mb-2">WEB DESIGN COURSES</h3>
-                  <h4 className="text-xl font-bold mb-2">React</h4>
-                  <p className="text-gray-600 text-sm">It is long established fact that a reader will be distracted</p>
-                  <Button className="mt-4 text-blue-600 hover:text-blue-700 hover:bg-blue-50 p-0">
-                    Learn More →
-                  </Button>
-                </div>
-              </Card>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      
+    
     </div>
   )
 }

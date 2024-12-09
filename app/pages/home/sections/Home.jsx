@@ -91,7 +91,7 @@ const LandingPage = () => {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg" />
             <div className="flex flex-col">
               <span className="text-xl font-bold">AcoCV</span>
-              <span className="text-xs text-gray-500 -mt-1">by simpified</span>
+              <span className="text-xs text-gray-500 -mt-1">by simplified</span>
             </div>
           </div>
         </div>
@@ -103,7 +103,7 @@ const LandingPage = () => {
           <Link href="/pages/resume" className="text-gray-700 hover:text-gray-900">Resume</Link>
           <Link href="/pages/event" className="text-gray-700 hover:text-gray-900">Events</Link>
           <Link href="/pages/pricing" className="text-gray-700 hover:text-gray-900">Pricing</Link>
-          <Link href="/pages/skillbank" className="text-gray-700 hover:text-gray-900">SkillBank</Link>
+          {/* <Link href="/pages/skillbank" className="text-gray-700 hover:text-gray-900">SkillBank</Link> */}
         </div>
 
         <div className="flex items-center gap-4">
@@ -183,9 +183,12 @@ const LandingPage = () => {
             <p className="text-gray-600">Joined 10K+ people already</p>
           </div>
 
-          <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-2">
+          <button 
+            onClick={() => window.location.href = '/pages/resume'}
+            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+          >
             Explore Now
-            <div className="w-2 h-2 bg-white rounded-full" />
+            <div className="w-2 h-2 bg-white rounded-full animate-ping" />
           </button>
         </div>
 
@@ -193,17 +196,24 @@ const LandingPage = () => {
           <div className="relative h-[600px]">
             {courseCards.map((card, index) => {
               const isCurrentCard = index === currentCard;
-              const offset = ((index - currentCard + courseCards.length) % courseCards.length) - 1;
+              const offset = ((index - currentCard + courseCards.length) % courseCards.length);
               
               return (
                 <motion.div
                   key={index}
                   className="absolute w-full"
-                  style={{ zIndex: isCurrentCard ? 3 : 2 - Math.abs(offset) }}
+                  style={{ 
+                    zIndex: 3 - offset,
+                    transformOrigin: 'center bottom',
+                    // Adjusting the top position to show 10% of the next two cards
+                    top: offset === 1 ? -60 : offset === 2 ? -120 : 0,
+                    // Adjusting the right position to show the back cards
+                    right: offset > 0 ? -30 * offset : 0,
+                  }}
                   animate={{
-                    top: offset * -8,
-                    scale: isCurrentCard ? 1 : 0.95,
-                    opacity: isCurrentCard ? 1 : 0.6,
+                    scale: 1 - (offset * 0.05),
+                    opacity: 1 - (offset * 0.2),
+                    rotateX: offset * 10,
                   }}
                   transition={{
                     duration: 0.3,

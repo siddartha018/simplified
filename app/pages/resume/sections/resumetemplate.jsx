@@ -19,41 +19,32 @@ export default function Component() {
           Create and sell online courses, build vibrant communities, and monetize
           memberships - all on a single, scalable platform.
         </p>
-
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-6 items-center">
-          <div className="space-y-6">
-            <h1 className="text-5xl font-bold">
-              Over{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-red-500 to-red-600">
-                1000
-              </span>
-              <span className="text-red-500">+</span>
-            </h1>
-            <h2 className="text-4xl font-bold">Resume Templates</h2>
-
-            {/* Search Section */}
-            <div className="flex gap-2 max-w-xl">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <input
-                  type="text"
-                  placeholder="Service title..."
-                  className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-              <select className="w-[140px] border border-gray-300 rounded-md px-2 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="all">All category</option>
-                <option value="professional">Professional</option>
-                <option value="creative">Creative</option>
-                <option value="simple">Simple</option>
-              </select>
-              <button className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-                Search
-              </button>
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8 text-center lg:text-left">
+            <div className="space-y-4">
+              <h1 className="text-6xl font-extrabold tracking-tight">
+                Over{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 animate-gradient-x">
+                  1000
+                </span>
+                <span className="text-pink-500 animate-bounce inline-block">+</span>
+              </h1>
+              <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+                Resume Templates
+              </h2>
             </div>
 
-            <p className="text-base font-medium">Popular Resumes</p>
+            <p className="text-lg text-gray-600 max-w-lg mx-auto lg:mx-0">
+              Professional templates to help you land your dream job. Stand out from the crowd.
+            </p>
+
+            <a href="/pricing" className="inline-block">
+              <button className="group relative px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:from-blue-600 hover:to-purple-700">
+                <span className="relative z-10">Get Started</span>
+                <div className="absolute inset-0 bg-white rounded-xl opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+              </button>
+            </a>
           </div>
 
           {/* Profile Images */}

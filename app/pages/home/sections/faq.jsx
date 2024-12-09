@@ -85,7 +85,7 @@ export default function FAQSection() {
             >
               <path
                 d="M32 0L40.4 23.6L64 32L40.4 40.4L32 64L23.6 40.4L0 32L23.6 23.6L32 0Z"
-                fill="#4ade80"
+                fill="purple"
               />
             </svg>
           </div>
