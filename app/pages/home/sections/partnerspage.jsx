@@ -10,12 +10,12 @@ const industries = [
   { icon: "/icons/mba.svg", label: "MBA" },
   { icon: "/icons/marketing.svg", label: "Marketing" },
   { icon: "/icons/finance.svg", label: "Finance" },
-  { icon: "/icons/visa.svg", label: "VISA" },
+  { icon: "/icons/visa.svg", label: "Commerce" },
   { icon: "/icons/software.svg", label: "Software" },
-  { icon: "/icons/finance-2.svg", label: "Finance" },
+  { icon: "/icons/finance-2.svg", label: "Graphics" },
   { icon: "/icons/manufacturing.svg", label: "Manufacturing" },
-  { icon: "/icons/arts.svg", label: "ARTS" },
-  { icon: "/icons/consultant.svg", label: "Consultant" },
+  { icon: "/icons/arts.svg", label: "Arts" },
+  { icon: "/icons/consultant.svg", label: "International" },
 ]
 
 const partners = Array(10).fill('/placeholder.svg?height=48&width=120')
@@ -51,9 +51,9 @@ export default function IndustriesAndPartners() {
             className="text-4xl sm:text-5xl font-bold text-center mb-12 sm:mb-20 max-w-4xl mx-auto leading-tight tracking-wide"
             style={{ fontFamily: 'Poppins, sans-serif' }}
           >
-            Serving our clients across
+            Serving everyone across
             <br className="hidden sm:block" />
-            the diverse industries.
+            diverse industries
           </motion.h2>
 
           <div className="relative max-w-5xl mx-auto">

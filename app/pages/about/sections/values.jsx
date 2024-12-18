@@ -1,40 +1,40 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Shield, Users, Triangle, HandIcon as Hands, Wifi, BarChart } from 'lucide-react'
+import { Badge, Users, Network, Zap, Wifi, Bell } from 'lucide-react'
 
 const values = [
   {
-    icon: Shield,
-    title: 'Always Authentic',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    icon: Badge,
+    title: "Empowering Potential",
+    description: "We believe in unlocking the unique potential of every candidate, ensuring they shine in their professional journey. Our expert team helps you showcase your true capabilities and stand out from the crowd."
   },
   {
     icon: Users,
-    title: 'Celebrate Diversity',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "Excellence in Craftsmanship", 
+    description: "Every resume we create is a masterpiece—tailored, polished, and crafted to perfection. We combine industry expertise with meticulous attention to detail to create resumes that make lasting impressions."
   },
   {
-    icon: Triangle,
-    title: 'Unity First',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    icon: Network,
+    title: "Innovation at Core",
+    description: "We leverage cutting-edge AI and expert knowledge to deliver resumes that stand out in a competitive market. Our innovative approach ensures your resume stays ahead of industry trends."
   },
   {
-    icon: Hands,
-    title: 'Positive Energy',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    icon: Zap,
+    title: "Personalized Approach",
+    description: "Each resume is as unique as the individual, built with attention to personality, skills, and aspirations. We take time to understand your story and craft a resume that authentically represents you."
   },
   {
     icon: Wifi,
-    title: 'Waves Before Web',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "Commitment to Success",
+    description: "Your success is our mission, and we're dedicated to helping you land your dream job. We provide ongoing support and guidance throughout your professional journey."
   },
   {
-    icon: BarChart,
-    title: 'Stay Updated',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    icon: Bell,
+    title: "Collaboration with Institutions",
+    description: "We proudly partner with colleges and placement agencies to empower students at a larger scale. Our institutional partnerships help bridge the gap between education and employment."
   }
-]
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },

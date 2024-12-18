@@ -6,35 +6,36 @@ import { Badge, Users, Network, Zap, Wifi, Bell } from 'lucide-react'
 const values = [
   {
     icon: Badge,
-    title: 'Always Authentic',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "We Don't Dump Data",
+    description: "We don't just dump data and leave you to fend for yourself. That's like giving you a fishing rod without any bait! Instead, our team of experts will craft a resume that will make you look so good, you'll want to hire yourself."
   },
   {
     icon: Users,
-    title: 'Celebrate Diversity',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "Reviewed by an HR",
+    description: "Every résumé is examined and compared, trend-wise, with the job description. Every resume is examined by an HR specialist from the relevant field or organization, and then authorized."
   },
   {
     icon: Network,
-    title: 'Unity First',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "Live ATS Score",
+    description: "Our innovative toolbar with a live ATS score checker makes it simple for our professionals to ensure that the resume consistently passes ATS, therefore all of our resumes are 100% ATS friendly."
   },
   {
     icon: Zap,
-    title: 'Positive Energy',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "Making It More Personal",
+    description: "Before any resume is produced, a professional will call you to learn more about your background, qualifications, humor, personality, and a host of other topics. That's how personal it is."
   },
   {
     icon: Wifi,
-    title: 'Waves Before Web',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "Powered by AI",
+    description: "The most cutting-edge AI systems are tailored and used to produce resumes, resulting in resumes that are works of art. A CV that is the most!"
   },
   {
     icon: Bell,
-    title: 'Stay Updated',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.'
+    title: "Standout Among Others",
+    description: "Imagine 300 resumes in the hands of HR?? They then are just papers. Our resumes are designed in a way that HR cannot sort it to bin. We build it to freeze them."
   }
-]
+];
+
 
 export default function ValuesSection() {
   const containerVariants = {

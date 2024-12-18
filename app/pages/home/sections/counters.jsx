@@ -58,13 +58,12 @@ export default function AgencyLanding() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#333333]">
-            Powerful Agency for corporate business.
+          Shortlisting rate
           </h1>
           <p className="text-[#666666] text-lg">
-            We strive to develop real-world web solutions that are ideal for
-            small to large projects with bespoke project requirements. We create
-            compelling web designs, which are the right fit for your target
-            groups and also deliver optimized solutions.
+          When it comes to landing your dream job, your resume is your golden ticket—and we ensure it shines brighter than the rest. Unlike generic templates from a Graphic Design Tool or plain resumes made in Word, our personalized, ATS-friendly resumes have a 98% shortlisting success rate. Crafted by industry experts, backed by AI, and reviewed by HR specialists, our resumes are tailored to your unique skills and career goals. 
+With AcoCV, you don’t just apply for jobs—you get them.
+.
           </p>
         </motion.div>
 

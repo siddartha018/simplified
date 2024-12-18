@@ -7,35 +7,35 @@ import Image from 'next/image';
 
 const courseCards = [
   {
-    title: "React",
+    title: "Computer Science",
     image: "/placeholder.svg?height=300&width=400",
     lessons: 12,
     students: 50,
     price: 70,
     originalPrice: 120,
-    description: "It is long established fact that a reader will be distracted."
+    description: "More than 4000 resumes developed for Computer science freshers"
   },
   {
-    title: "Vue.js",
+    title: "MBA in Finance",
     image: "/placeholder.svg?height=300&width=400",
     lessons: 15,
     students: 45,
     price: 65,
     originalPrice: 110,
-    description: "Master modern web development with Vue.js framework."
+    description: "94 out of 100 Finance post graduates placed until now"
   },
   {
-    title: "Angular",
+    title: "UI/UX Designer",
     image: "/placeholder.svg?height=300&width=400",
     lessons: 18,
     students: 40,
     price: 75,
     originalPrice: 130,
-    description: "Build enterprise-grade applications with Angular."
+    description: "A resume that is better than any graphic you’ve ever designed"
   }
 ];
 
-const professions = ["Lawyer", "Designer", "Developer"];
+const professions = ["AI Powered", "HR reviewed", "ATS friendly"];
 
 const LandingPage = () => {
   const [currentCard, setCurrentCard] = useState(0);
@@ -83,19 +83,16 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#EEF3FF]">
+    <div className="min-h-screen bg-gradient-to-b from-[#EEF3FF] to-[#D7E3FF] overflow-x-hidden max-w-full">
       {/* Navigation */}
-      <nav className="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg" />
-            <div className="flex flex-col">
-              <span className="text-xl font-bold">AcoCV</span>
-              <span className="text-xs text-gray-500 -mt-1">by simplified</span>
-            </div>
+      <nav className="flex items-center justify-between px-4 sm:px-6 py-4 w-full max-w-full mx-auto bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg" />
+          <div className="flex flex-col">
+            <span className="text-xl font-bold">AcoCV</span>
+            <span className="text-xs text-gray-500 -mt-1">by simplified</span>
           </div>
         </div>
-      
         
         <div className="hidden md:flex items-center gap-8">
           <Link href="/" className="text-gray-700 hover:text-gray-900">Home</Link>
@@ -103,17 +100,13 @@ const LandingPage = () => {
           <Link href="/pages/resume" className="text-gray-700 hover:text-gray-900">Resume</Link>
           <Link href="/pages/event" className="text-gray-700 hover:text-gray-900">Events</Link>
           <Link href="/pages/pricing" className="text-gray-700 hover:text-gray-900">Pricing</Link>
-          {/* <Link href="/pages/skillbank" className="text-gray-700 hover:text-gray-900">SkillBank</Link> */}
         </div>
 
         <div className="flex items-center gap-4">
-          {/* <button className="p-2 hover:bg-gray-100 rounded-full">
-            <Search className="w-5 h-5" />
-          </button> */}
           <button onClick={() => window.location.href = '/pages/contact'} className="p-2 hover:bg-gray-100 rounded-full">
             <Phone className="w-5 h-5" />
           </button>
-          <button onClick={() => window.location.href = '/pages/contact'} className="px-6 py-2 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity">
+          <button onClick={() => window.location.href = '/pages/contact'} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity text-sm md:text-base md:px-6">
             Contact
           </button>
           <button onClick={toggleSidebar} className="md:hidden p-2 hover:bg-gray-100 rounded-full">
@@ -150,20 +143,26 @@ const LandingPage = () => {
       </AnimatePresence>
 
       {/* Hero Section */}
-      <main className="px-6 py-12 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div className="space-y-8">
-          <h1 className="text-5xl font-bold leading-tight">
-            You Deserve a Stunning Website{" "}
+      <main className="px-4 sm:px-6 py-12 w-full max-w-full mx-auto md:grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="space-y-8 text-center md:text-left mb-12 md:mb-0">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+            You Deserve a{" "}
+            <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">
+              Stunning
+            </span>{" "}
+            Resume 
+          </h1>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold">
             <motion.span
               key={profession}
-              className="inline-block bg-gradient-to-r from-blue-500 via-purple-500 to-red-500 text-transparent bg-clip-text"
+              className="inline-block bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-transparent bg-clip-text"
             >
               {profession}
             </motion.span>{" "}
             |
-          </h1>
+          </h2>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center md:justify-start gap-4">
             <div className="flex -space-x-4">
               {[1, 2, 3].map((i) => (
                 <div
@@ -180,20 +179,20 @@ const LandingPage = () => {
                 </div>
               ))}
             </div>
-            <p className="text-gray-600">Joined 10K+ people already</p>
+            <p className="text-gray-600 font-medium">Joined 10K+ candidates already</p>
           </div>
 
           <button 
             onClick={() => window.location.href = '/pages/resume'}
-            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-2 text-lg font-semibold shadow-lg"
           >
             Explore Now
             <div className="w-2 h-2 bg-white rounded-full animate-ping" />
           </button>
         </div>
 
-        <div className="relative w-full max-w-md mx-auto">
-          <div className="relative h-[600px]">
+        <div className="relative w-full max-w-md mx-auto md:ml-auto">
+          <div className="relative h-[500px] sm:h-[600px]">
             {courseCards.map((card, index) => {
               const isCurrentCard = index === currentCard;
               const offset = ((index - currentCard + courseCards.length) % courseCards.length);
@@ -205,22 +204,20 @@ const LandingPage = () => {
                   style={{ 
                     zIndex: 3 - offset,
                     transformOrigin: 'center bottom',
-                    // Adjusting the top position to show 10% of the next two cards
-                    top: offset === 1 ? -60 : offset === 2 ? -120 : 0,
-                    // Adjusting the right position to show the back cards
-                    right: offset > 0 ? -30 * offset : 0,
+                    top: offset === 1 ? -40 : offset === 2 ? -80 : 0,
+                    right: offset > 0 ? -20 * offset : 0,
                   }}
                   animate={{
                     scale: 1 - (offset * 0.05),
                     opacity: 1 - (offset * 0.2),
-                    rotateX: offset * 10,
+                    rotateX: offset * 5,
                   }}
                   transition={{
                     duration: 0.3,
                     ease: "easeInOut"
                   }}
                 >
-                  <div className="bg-white rounded-3xl shadow-lg p-4">
+                  <div className="bg-white rounded-3xl shadow-lg p-4 sm:p-6">
                     <div className="relative rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-purple-500 to-purple-700">
                       <Image
                         src={card.image}
@@ -229,13 +226,13 @@ const LandingPage = () => {
                         height={300}
                         className="object-cover"
                       />
-                      <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
+                      <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
                         -40% Off
                       </div>
                     </div>
 
                     <div className="space-y-4">
-                      <div className="flex gap-6 text-sm text-gray-600">
+                      <div className="flex justify-between text-sm text-gray-600">
                         <div className="flex items-center gap-2">
                           <div className="w-4 h-4 border rounded" />
                           {card.lessons} Lessons
@@ -263,7 +260,7 @@ const LandingPage = () => {
                         </div>
                         <Link
                           href="#"
-                          className="text-gray-500 hover:text-gray-700 flex items-center gap-2"
+                          className="text-blue-500 hover:text-blue-700 flex items-center gap-2 font-semibold"
                         >
                           Learn More
                           <ArrowRight className="w-4 h-4" />
@@ -276,7 +273,7 @@ const LandingPage = () => {
             })}
           </div>
 
-          <div className="absolute bottom-[-80px] left-1/2 transform -translate-x-1/2 flex gap-4">
+          <div className="absolute bottom-[-40px] left-1/2 transform -translate-x-1/2 flex gap-4">
             <button 
               onClick={prevCard}
               className="p-4 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors"
@@ -293,8 +290,8 @@ const LandingPage = () => {
         </div>
       </main>
 
-      {/* Decorative Star - Now fixed position */}
-      <div className="fixed bottom-8 left-8 z-50">
+      {/* Decorative Star */}
+      <div className="fixed bottom-8 left-8 z-40">
         <motion.div 
           animate={{ 
             rotate: 360,
@@ -316,3 +313,4 @@ const LandingPage = () => {
 };
 
 export default LandingPage;
+

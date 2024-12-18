@@ -13,7 +13,7 @@ import  ValuesSection from "./pages/home/sections/aboutus"
 
 export default function Home1() {
   return (
-   <div>
+   <div className="w-full max-w-[2000px] mx-auto">
     <Home/>
     <Counters/>
     <College/>
@@ -21,7 +21,7 @@ export default function Home1() {
     <Partner/>
     <TrustPage/>
     <ValuesSection/>
-    <CaseStudies/>
+    {/* <CaseStudies/> */}
     <Testimonials/>
     <FAQ/>
     <Footer/>

@@ -14,38 +14,89 @@ const slideAnimation = `
 export default function Partner() {
   const companies = [
     {
-      name: "MailChimp",
+      name: "Google",
       logo: "/placeholder.svg?height=40&width=160",
       className: "w-40"
     },
     {
-      name: "Layar",
+      name: "HCL",
       logo: "/placeholder.svg?height=40&width=120",
       className: "w-32"
     },
     {
-      name: "Forbes",
+      name: "TCS",
       logo: "/placeholder.svg?height=40&width=140",
       className: "w-36"
     },
     {
-      name: "Capsule",
+      name: "Wipro",
       logo: "/placeholder.svg?height=40&width=140",
       className: "w-36"
     },
     {
-      name: "Fitbit",
+      name: "TATA Power",
       logo: "/placeholder.svg?height=40&width=120",
       className: "w-32"
+    },
+    {
+      name: "CNI",
+      logo: "/placeholder.svg?height=40&width=120",
+      className: "w-32"
+    },
+    {
+      name: "Toyota",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
+    },
+    {
+      name: "Adani Renewables",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
+    },
+    {
+      name: "BYD",
+      logo: "/placeholder.svg?height=40&width=120",
+      className: "w-32"
+    },
+    {
+      name: "Toyota",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
+    },
+    {
+      name: "Capgemini",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
+    },
+    {
+      name: "Tesla",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
+    },
+    {
+      name: "Flipkart",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
+    },
+    {
+      name: "Adobe",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
+    },
+    {
+      name: "Bharat Petroleum",
+      logo: "/placeholder.svg?height=40&width=160",
+      className: "w-40"
     }
-  ]
+  ];
+  
 
   return (
     <section className="py-16 px-4 overflow-hidden">
       <style>{slideAnimation}</style>
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-12">
-         Our Partner are
+         Loved by Interviewers at 
         </h2>
         <div className="relative w-full">
           <div 

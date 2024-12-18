@@ -7,41 +7,102 @@ import Image from "next/image"
 const courses = [
   {
     id: 1,
-    title: "WEB DESIGN COURSES",
-    description: "It is long established fact that a reader will be distracted",
-    lessons: 12,
-    students: 50,
+    title: "Full Stack Developer",
+    description: "Code your way to limitless opportunities.",
+    lessons: 0, // Replace with years of experience if relevant
+    students: 0, // Replace with relevant data if needed
     rating: 5,
     reviews: 128,
+    originalPrice: 120, // Replace with expected salary if relevant
+    discountedPrice: 70, // Replace with current salary if relevant
+    image: "/placeholder.svg?height=400&width=400"
+  },
+  {
+    id: 2,
+    title: "Data Scientist",
+    description: "Unleash the power of data-driven insights.",
+    lessons: 0, // Replace with years of experience if relevant
+    students: 0, // Replace with relevant data if needed
+    rating: 5,
+    reviews: 150,
+    originalPrice: 130, // Replace with expected salary if relevant
+    discountedPrice: 75, // Replace with current salary if relevant
+    image: "/placeholder.svg?height=400&width=400"
+  },
+  {
+    id: 3,
+    title: "UI/UX Designer",
+    description: "Design resumes as striking as your work.",
+    lessons: 0, // Replace with years of experience if relevant
+    students: 0, // Replace with relevant data if needed
+    rating: 5,
+    reviews: 112,
+    originalPrice: 110, // Replace with expected salary if relevant
+    discountedPrice: 65, // Replace with current salary if relevant
+    image: "/placeholder.svg?height=400&width=400"
+  },
+  {
+    id: 4,
+    title: "Mechanical Engineer",
+    description: "Engineered to showcase your technical brilliance.",
+    lessons: 0,
+    students: 0,
+    rating: 5,
+    reviews: 100,
     originalPrice: 120,
     discountedPrice: 70,
     image: "/placeholder.svg?height=400&width=400"
   },
   {
-    id: 2,
-    title: "WEB DESIGN COURSES",
-    description: "It is long established fact that a reader will be distracted",
-    lessons: 15,
-    students: 65,
+    id: 5,
+    title: "Cloud Engineer",
+    description: "Build your career on a solid cloud foundation.",
+    lessons: 0,
+    students: 0,
     rating: 5,
-    reviews: 150,
-    originalPrice: 130,
-    discountedPrice: 75,
+    reviews: 90,
+    originalPrice: 125,
+    discountedPrice: 80,
     image: "/placeholder.svg?height=400&width=400"
   },
   {
-    id: 3,
-    title: "WEB DESIGN COURSES",
-    description: "It is long established fact that a reader will be distracted",
-    lessons: 10,
-    students: 45,
+    id: 6,
+    title: "Product Manager",
+    description: "Leading products, delivering exceptional results.",
+    lessons: 0,
+    students: 0,
     rating: 5,
-    reviews: 112,
-    originalPrice: 110,
-    discountedPrice: 65,
+    reviews: 85,
+    originalPrice: 130,
+    discountedPrice: 85,
     image: "/placeholder.svg?height=400&width=400"
   },
-]
+  {
+    id: 7,
+    title: "Accounting",
+    description: "Precision and numbers, perfectly presented.",
+    lessons: 0,
+    students: 0,
+    rating: 5,
+    reviews: 95,
+    originalPrice: 110,
+    discountedPrice: 70,
+    image: "/placeholder.svg?height=400&width=400"
+  },
+  {
+    id: 8,
+    title: "Marketing",
+    description: "Sell your skills with standout creativity.",
+    lessons: 0,
+    students: 0,
+    rating: 5,
+    reviews: 100,
+    originalPrice: 115,
+    discountedPrice: 75,
+    image: "/placeholder.svg?height=400&width=400"
+  }
+];
+
 
 const Button = ({ children, className, ...props }) => (
   <button
@@ -187,7 +248,7 @@ export default function Component() {
               className="text-center md:text-left"
             >
               <h2 className="text-3xl font-bold mb-2">
-                TRUST BY OVER
+                Trusted by 
                 <br />
                 <motion.span 
                   className="text-6xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
@@ -199,7 +260,7 @@ export default function Component() {
                   {count.toLocaleString()}
                 </motion.span>
               </h2>
-              <p className="text-gray-600 uppercase">Happy Customer in the World</p>
+              <p className="text-gray-600 ">Happy candidates across Asia</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 50 }}
@@ -209,7 +270,7 @@ export default function Component() {
               className="text-center md:text-left"
             >
               <h2 className="text-3xl font-bold mb-2">
-                WE PROVIDE
+              Having offered 
                 <br />
                 <motion.span 
                   className="text-6xl bg-gradient-to-r from-red-600 to-purple-600 bg-clip-text text-transparent"
@@ -221,7 +282,7 @@ export default function Component() {
                   {satisfaction}%
                 </motion.span>
               </h2>
-              <p className="text-gray-600 uppercase">Satisfices Service</p>
+              <p className="text-gray-600 ">Satisfactory services to everyone</p>
             </motion.div>
           </div>
         </div>

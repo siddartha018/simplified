@@ -8,30 +8,31 @@ import { ChevronDown } from 'lucide-react'
 const faqs = [
   {
     id: 'item-1',
-    question: "What can I learn from Ocera?",
-    answer: "Ocera offers a wide range of courses including web development, design, marketing, and business. Our curriculum is constantly updated to match industry demands and ensure you're learning the most relevant skills."
+    question: "What makes AcoCV different from other resume services?",
+    answer: "Unlike other brands, we don’t just hand you tools and leave you to figure things out. Let’s face it—building a resume without understanding HR psychology, ATS systems, or recruiter expectations is like driving blindfolded. If creating a resume was that simple, you could have done it on any website. But would it land you a high-paying job? Probably not. At AcoCV, we combine expert insights, cutting-edge AI, and HR-approved techniques to create resumes that not only get shortlisted but also make a lasting impression. Your success is our priority."
   },
   {
     id: 'item-2',
-    question: "What happens after my trial is over?",
-    answer: "After your trial period ends, you can choose to continue with a paid membership to maintain access to all courses and features. We offer flexible payment plans to suit your needs."
+    question: "Are your resumes ATS-friendly? How do you ensure this?",
+    answer: "Absolutely! We are pioneers in creating ATS-friendly resumes tailored to specific job profiles. Our process includes the use of precise, job-specific keywords that align with industry standards and recruiter expectations. What sets us apart is our innovative live ATS score checker—a feature unique to AcoCV. As our experts craft your resume, the live score ensures every detail is optimized for ATS compliance, giving your resume a competitive edge in automated screenings. With AcoCV, your resume is guaranteed to make it through the toughest filters."
   },
   {
     id: 'item-3',
-    question: "What is included in my Ocera membership?",
-    answer: "Your Ocera membership includes access to all courses, project files, community forums, live workshops, and personalized learning paths. You'll also receive certificates upon course completion."
+    question: "How long does it take to get my resume?",
+    answer: "It typically takes at least 3 working days to deliver your resume. This is because we invest significant time in ensuring perfection. Our process involves spending around 2 hours drafting a tailored resume that highlights your unique strengths. Once the draft is ready, we validate all the details with you for accuracy. Finally, an industry-expert HR reviews and fine-tunes the resume, ensuring it’s polished, professional, and primed for success. Quality takes time, and we make every second count for your career!"
   },
   {
     id: 'item-4',
-    question: "How do I get help when I have a question?",
-    answer: "You can reach out to our support team through the help center, community forums, or direct messaging. Our instructors and community members are always ready to help."
+    question: "Can I get my resume reviewed and edited later?",
+    answer: "Yes, absolutely! At AcoCV, we offer lifetime support for resume updates and edits. Whether it's adding new achievements, updating skills, or tailoring your resume for a specific role, our dedicated support team is here to assist you anytime in the future. Your career evolves, and so should your resume—and we ensure it's always up to date and ready to impress."
   },
   {
     id: 'item-5',
-    question: "How will I be kept informed of my progress?",
-    answer: "We provide regular updates through email notifications and your personal dashboard. You can track your progress, upcoming sessions, and any important announcements in real-time."
+    question: "Do you provide services for professionals as well as freshers?",
+    answer: "Yes, we cater to both professionals and freshers, with services tailored to meet their unique needs. For freshers, we focus on showcasing academic achievements, internships, and relevant skills to help them make a strong entry into the job market. For professionals, we highlight career progression, key accomplishments, and expertise to position them for their next big opportunity. Whatever your career stage, AcoCV ensures your resume is optimized for success."
   }
-]
+];
+
 
 const AccordionItem = React.forwardRef(({ faq, ...props }, forwardedRef) => {
   return (

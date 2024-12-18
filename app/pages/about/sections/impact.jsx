@@ -8,31 +8,33 @@ import Image from 'next/image'
 const impactData = [
   {
     icon: Users,
-    number: 250, // Changed to number for animation
-    text: 'mentors & teachers',
+    number: 10000, // Changed to number for animation
+    text: 'Happy candidates',
   },
   {
     icon: Users2,
-    number: 10000, // Changed to number for animation
-    text: 'students worldwide',
+    number: 100, // Changed to number for animation
+    text: 'Designs',
   },
   {
     icon: Layout,
-    number: 80000, // Changed to number for animation
-    text: 'eye-catching templates',
+    number: 70, // Changed to number for animation
+    text: 'Institutions collaborated',
   },
   {
     icon: BarChart,
-    number: 2500, // Changed to number for animation
-    text: 'students community',
+    number: 30, // Changed to number for animation
+    text: 'Mentors onboard',
   },
-]
+];
+
 
 const tabContent = {
-  'Our Story': 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat.',
-  'Mission': 'Our mission is to democratize design education by providing accessible, high-quality resources to students worldwide. We believe everyone should have the opportunity to learn and grow in the field of design.',
-  'Vision': 'We envision a future where quality design education is accessible to all, fostering a global community of creative professionals who can shape the future of digital design and innovation.',
-}
+  'Our Story': 'AcoCV was founded by Pournendra and co-founder Dinesh Patil in India with a simple yet powerful vision: to transform the way resumes are created and help individuals land their dream jobs. What started as a direct service to students has grown exponentially, and today, we proudly collaborate with 70+ colleges across Asia. We specialize in crafting exceptional resumes for students, empowering them to step confidently into the professional world. Seeing the success of our students and the smiles on their faces is what drives us to continuously innovate and deliver excellence. At AcoCV, every resume we create is a step towards a brighter future for those we serve.',
+  'Mission': 'Our mission is simple yet impactful: to help every candidate get shortlisted. We believe that every student is unique and capable in their own way. However, many talented individuals miss out on opportunities because they lack the knowledge or expertise to build effective resumes. At AcoCV, we aim to bridge this gap by crafting resumes that truly reflect a candidate’s skills, strengths, and potential. No deserving candidate should be overlooked—and we are here to ensure that doesn’t happen.',
+  'Vision': 'Our vision is to see every candidate land their dream job with the right pay and without unnecessary, idiotic competition. We strive for a future where 100% of resumes get shortlisted, enabling individuals to focus on showcasing their true potential. Beyond resumes, we aim to empower candidates for their future, equipping them with the tools and confidence to thrive in their careers. At AcoCV, we’re building more than resumes—we’re shaping success stories.',
+};
+
 
 export default function Component() {
   const [activeTab, setActiveTab] = useState('Our Story')
@@ -160,7 +162,7 @@ export default function Component() {
                 {tabContent[activeTab]}
               </p>
               <blockquote className="border-l-4 border-blue-500 pl-4 italic text-gray-700">
-                Our goal is to provide you with the necessary resources and advice to turn my business idea into a reality.
+              You’re not the problem, the resume is
               </blockquote>
             </motion.div>
           </motion.div>

@@ -45,7 +45,7 @@ export default function College() {
       <style>{slideAnimation}</style>
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-12">
-          Our college collaborators
+          Our successful college collaborators
         </h2>
         <div className="relative w-full">
           <div 
