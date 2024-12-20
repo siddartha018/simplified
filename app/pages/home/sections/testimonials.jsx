@@ -12,37 +12,37 @@ export default function Component() {
     {
       name: 'Priya Sharma',
       role: 'B.Tech, Computer Science',
-      image: '/placeholder.svg?height=100&width=100',
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_yYmqglwWA3MVulz1SfE-ONlEM8LMeaLsrw&s',
       quote: 'AcoCV made my resume perfect! Landed interviews instantly!',
     },
     {
       name: 'Rohan Patil', 
       role: 'MBA, Marketing',
-      image: '/placeholder.svg?height=100&width=100',
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn0XRPzHV-u1D0dIv5lYHr7TApi3N5aFDL2g&s',
       quote: 'Personalized service and ATS-friendly resume. Truly outstanding experience!',
     },
     {
       name: 'Anjali Gupta',
       role: 'B.E., Mechanical Engineering', 
-      image: '/placeholder.svg?height=100&width=100',
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBkQARO-O3VGTP256c5wNTRab3cOzueyn9Dg&s',
       quote: 'Resume was tailored perfectly. HR shortlisting became so much easier!',
     },
     {
       name: 'Karthik Iyer',
       role: 'M.Tech, Data Science',
-      image: '/placeholder.svg?height=100&width=100', 
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSemXIMv5heesfHDizCNOqAhEJZWVWLar6SDQ&s', 
       quote: 'My CV now stands out. Got multiple interview calls quickly!',
     },
     {
       name: 'Sneha Joshi',
       role: 'B.Des, UI/UX Design',
-      image: '/placeholder.svg?height=100&width=100',
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJI-2ZamJfQXQEOw71C841hFg9SwG3G_Ut5Q&s',
       quote: 'Amazing designs and professional quality. My dream job feels closer now!',
     },
     {
       name: 'Arjun Singh',
       role: 'B.Com, Accounting and Finance',
-      image: '/placeholder.svg?height=100&width=100',
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTos6azT4olcW8cQDG_M6w7r2NwKByk-ee2nw&s',
       quote: 'Highly detailed and professional resumes. Colleges should tie-up with them!',
     }
   ];
@@ -56,7 +56,7 @@ export default function Component() {
   };
 
   return (
-    <div className="py-16 px-4">
+    <div className="py-16 px-8">
       <div className="max-w-4xl mx-auto text-center space-y-2">
         <h2 className="text-[40px] font-bold text-[#333333]">Our Testimonials</h2>
         <div className="space-y-1">
@@ -65,7 +65,7 @@ export default function Component() {
         </div>
       </div>
 
-      <div className="mt-20 relative max-w-6xl mx-auto overflow-hidden">
+      <div className="mt-20 relative max-w-7xl mx-auto overflow-hidden">
         <div className="flex items-center justify-center gap-6">
           <button
             onClick={prev}
@@ -84,7 +84,7 @@ export default function Component() {
               return (
                 <motion.div
                   key={index}
-                  className={`w-[300px] relative ${
+                  className={`w-[400px] relative ${
                     isCenter ? 'bg-[#e6f0ff] scale-105 shadow-lg' : 'bg-white'
                   } rounded-2xl p-6`}
                   initial={{ opacity: 0, x: 100 }}

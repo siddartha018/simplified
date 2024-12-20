@@ -15,7 +15,7 @@ export default function Partner() {
   const companies = [
     {
       name: "Google",
-      logo: "/placeholder.svg?height=40&width=160",
+      logo: "https://example.com/path/to/google-logo.png",
       className: "w-40"
     },
     {

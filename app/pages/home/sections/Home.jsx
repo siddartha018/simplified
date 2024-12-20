@@ -8,7 +8,7 @@ import Image from 'next/image';
 const courseCards = [
   {
     title: "Computer Science",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnFsXLASD2yggmd2hXJi3MgN5M2azY_aD93w&s",
     lessons: 12,
     students: 50,
     price: 70,
@@ -17,7 +17,7 @@ const courseCards = [
   },
   {
     title: "MBA in Finance",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM9H6cpFJcTzNg-Xx7thKD5wrBoNrhLfCTrw&s",
     lessons: 15,
     students: 45,
     price: 65,
@@ -26,7 +26,7 @@ const courseCards = [
   },
   {
     title: "UI/UX Designer",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtqKiH_NywDsR5f2-D6KWsznso4ChVUOq7sg&s",
     lessons: 18,
     students: 40,
     price: 75,
@@ -164,20 +164,33 @@ const LandingPage = () => {
 
           <div className="flex items-center justify-center md:justify-start gap-4">
             <div className="flex -space-x-4">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="w-12 h-12 rounded-full border-2 border-white overflow-hidden"
-                >
-                  <Image
-                    src={`/placeholder.svg?height=48&width=48`}
-                    alt={`User ${i}`}
-                    width={48}
-                    height={48}
-                    className="object-cover"
-                  />
-                </div>
-              ))}
+              <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+                <Image
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpahVq7HJTNAk5Vqaz225gFyro8fMEMEqjBA&s"
+                  alt="User 1"
+                  width={48}
+                  height={48}
+                  className="object-cover"
+                />
+              </div>
+              <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+                <Image
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_yYmqglwWA3MVulz1SfE-ONlEM8LMeaLsrw&s"
+                  alt="User 2" 
+                  width={96}
+                  height={96}
+                  className="object-cover w-full h-full"
+                />
+              </div>
+              <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+                <Image
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPzjgevEc0MAVfM4hSdQkUU9HRKMdBh8ItHA&s"
+                  alt="User 3"
+                  width={96}
+                  height={96}
+                  className="object-cover w-full h-full"
+                />
+              </div>
             </div>
             <p className="text-gray-600 font-medium">Joined 10K+ candidates already</p>
           </div>

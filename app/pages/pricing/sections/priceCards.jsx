@@ -1,133 +1,108 @@
-'use client'
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import Image from 'next/image';
+"use client"
 
-const courseData = Array(12).fill({
-  title: 'Resume Master',
-  technology: 'React',
-  description: 'It is long established fact that a reader will be distracted.',
-  image: '/placeholder.svg?height=200&width=300',
-  currentPrice: 70,
-  originalPrice: 120,
-  reviews: 5
-});
+import { motion } from "framer-motion"
+import { ArrowRight } from 'lucide-react'
 
-const CourseCard = ({ course, index }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -20 }}
-    transition={{ duration: 0.3, delay: index * 0.1 }}
-    className="bg-[#EEF2FF] rounded-2xl overflow-hidden p-4 hover:shadow-lg transition-shadow"
-  >
-    <h3 className="text-xl font-semibold mb-4">{course.title}</h3>
-    <div className="relative mb-4">
-      <Image
-        src={course.image}
-        alt={course.title}
-        width={300}
-        height={200}
-        className="w-full h-48 object-cover rounded-xl"
-      />
-      <div className="absolute top-2 right-2 bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
-        -40%
+const PricingCard = ({ title, description, price, originalPrice, features, index }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="rounded-2xl bg-blue-50 p-6 flex flex-col gap-4"
+    >
+      <div className="space-y-2">
+        <h2 className="text-2xl font-bold">{title}</h2>
+        <p className="text-sm text-gray-600">{description}</p>
       </div>
-    </div>
-    <h4 className="text-lg font-semibold mb-2">{course.technology}</h4>
-    <p className="text-gray-600 text-sm mb-4">{course.description}</p>
-    <div className="flex items-center mb-4">
-      {[...Array(5)].map((_, i) => (
-        <Star
-          key={i}
-          className="w-4 h-4 fill-yellow-400 text-yellow-400"
-        />
-      ))}
-      <span className="text-sm text-gray-500 ml-2">(Reviews)</span>
-    </div>
-    <div className="flex items-center justify-between">
-      <div className="flex items-center gap-2">
-        <span className="text-xl font-bold">${course.currentPrice}</span>
-        <span className="text-gray-400 line-through">${course.originalPrice}</span>
+
+      <div className="space-y-1">
+        {originalPrice && (
+          <div className="text-sm text-gray-500">
+            ${originalPrice}
+          </div>
+        )}
+        <div className="text-3xl font-bold">
+          {price === 0 ? "Customer Pricing" : `$${price}`}
+        </div>
       </div>
+
       <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors"
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        className="flex items-center justify-between px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-blue-500 text-white font-medium"
       >
-        Get Now
+        Grab Now
+        <ArrowRight className="w-5 h-5" />
       </motion.button>
-    </div>
-  </motion.div>
-);
 
-const CoursesGrid = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const coursesPerPage = 6;
-  const totalPages = Math.ceil(courseData.length / coursesPerPage);
+      <div className="space-y-3 mt-2">
+        <p className="font-medium">Plan Includes:</p>
+        <ul className="space-y-2">
+          {features.map((feature, i) => (
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.1 + i * 0.1 }}
+              className="flex items-center gap-2 text-sm"
+            >
+              <span className="w-1 h-1 bg-gray-400 rounded-full" />
+              {feature}
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+    </motion.div>
+  )
+}
 
-  const indexOfLastCourse = currentPage * coursesPerPage;
-  const indexOfFirstCourse = indexOfLastCourse - coursesPerPage;
-  const currentCourses = courseData.slice(indexOfFirstCourse, indexOfLastCourse);
+const PricingSection = () => {
+  const commonFeatures = [
+    "1 user seat",
+    "1 Brand Voice", 
+    "Access to Jasper Chat",
+    "Access to SEO mode",
+    "Use AI everywhere with browser extension"
+  ]
 
-  const nextPage = () => {
-    setCurrentPage((prev) => Math.min(prev + 1, totalPages));
-  };
-
-  const prevPage = () => {
-    setCurrentPage((prev) => Math.max(prev - 1, 1));
-  };
+  const plans = [
+    {
+      title: "Fresher",
+      description: "create & improve your content everywhere you work online",
+      price: 0,
+      features: commonFeatures
+    },
+    {
+      title: "Experience", 
+      description: "create & improve your content everywhere you work online",
+      price: 99,
+      originalPrice: 150,
+      features: commonFeatures
+    },
+    {
+      title: "Entrprise",
+      description: "create & improve your content everywhere you work online", 
+      price: 150,
+      originalPrice: 200,
+      features: commonFeatures
+    }
+  ]
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-16">
-      <AnimatePresence mode="wait">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {currentCourses.map((course, index) => (
-            <CourseCard key={index} course={course} index={index} />
-          ))}
-        </div>
-      </AnimatePresence>
-
-      <div className="flex justify-center items-center gap-4">
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={prevPage}
-          disabled={currentPage === 1}
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-sm hover:bg-gray-50 disabled:opacity-50"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </motion.button>
-
-        {[...Array(totalPages)].map((_, index) => (
-          <motion.button
-            key={index}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setCurrentPage(index + 1)}
-            className={`w-10 h-10 flex items-center justify-center rounded-full ${
-              currentPage === index + 1
-                ? 'bg-blue-500 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-50'
-            }`}
-          >
-            {index + 1}
-          </motion.button>
+    <div className="max-w-6xl mx-auto p-8">
+      <div className="grid md:grid-cols-3 gap-6">
+        {plans.map((plan, index) => (
+          <PricingCard 
+            key={plan.title}
+            {...plan}
+            index={index}
+          />
         ))}
-
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={nextPage}
-          disabled={currentPage === totalPages}
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-sm hover:bg-gray-50 disabled:opacity-50"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </motion.button>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CoursesGrid;
+export default PricingSection
+
