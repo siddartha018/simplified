@@ -10,7 +10,7 @@ const skills = [
     parameters: 18,
     skills: [
       "Adaptive",
-      "Resilience Cognitive",
+      "Resilience Cognitive", 
       "Flexibility Cross",
       "Cultural fluency",
       "Empathetic",
@@ -31,7 +31,7 @@ const skills = [
     skills: [
       "Engineering Design",
       "CAD/CAM",
-      "Thermodynamics",
+      "Thermodynamics", 
       "Fluid Mechanics",
       "Material Science",
       "Manufacturing Processes",
@@ -48,7 +48,7 @@ const skills = [
       "Time Management",
       "Basic Computing",
       "Communication",
-      "Organization",
+      "Organization", 
       "Teamwork",
       "Problem Solving",
       "Adaptability",
@@ -73,7 +73,7 @@ const skills = [
     parameters: 9,
     skills: [
       "Verbal Communication",
-      "Written Communication",
+      "Written Communication", 
       "Presentation Skills",
       "Active Listening",
       "Negotiation",
@@ -92,7 +92,7 @@ const skills = [
       "Algorithms",
       "Database Management",
       "Web Development",
-      "Software Engineering",
+      "Software Engineering", 
       "Network Security",
       "Cloud Computing",
       "AI/ML",
@@ -219,51 +219,45 @@ export default function Component() {
 
       <AnimatePresence>
         {selectedSkill && (
-          <>
+          <motion.div
+            className="fixed inset-0 flex items-center justify-center z-50 bg-black/50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedSkill(null)}
+          >
             <motion.div
-              className="fixed inset-0 bg-black/50 z-40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedSkill(null)}
-            />
-            <motion.div
-              className="fixed inset-0 flex items-center justify-center z-50"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              className="bg-white rounded-2xl p-6 w-full max-w-md"
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              style={{ maxHeight: '80vh', overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              <motion.div
-                className="bg-white rounded-2xl p-6 w-full max-w-md max-h-[80vh] overflow-y-auto"
-                initial={{ scale: 0.9, y: 20 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.9, y: 20 }}
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="text-2xl font-bold">{selectedSkill.title} Skills</h3>
-                  <button
-                    onClick={() => setSelectedSkill(null)}
-                    className="p-1 rounded-full hover:bg-gray-100"
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-2xl font-bold">{selectedSkill.title} Skills</h3>
+                <button
+                  onClick={() => setSelectedSkill(null)}
+                  className="p-1 rounded-full hover:bg-gray-100"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+              <div className="space-y-2">
+                {selectedSkill.skills.map((skill, index) => (
+                  <motion.div
+                    key={skill}
+                    className="p-3 bg-blue-50 rounded-lg"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
                   >
-                    <X className="w-6 h-6" />
-                  </button>
-                </div>
-                <div className="space-y-2">
-                  {selectedSkill.skills.map((skill, index) => (
-                    <motion.div
-                      key={skill}
-                      className="p-3 bg-blue-50 rounded-lg"
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                    >
-                      {skill}
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
+                    {skill}
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
-          </>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

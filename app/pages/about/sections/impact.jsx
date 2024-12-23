@@ -1,29 +1,29 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Users, Layout, BarChart, Users2 } from 'lucide-react'
+import { UserCheck, PenTool, GraduationCap, Users } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 
 const impactData = [
   {
-    icon: Users,
-    number: 10000, // Changed to number for animation
+    icon: UserCheck, // More relevant - shows approved/successful candidates
+    number: 10000,
     text: 'Happy candidates',
   },
   {
-    icon: Users2,
-    number: 100, // Changed to number for animation
+    icon: PenTool, // More relevant - represents design/creation
+    number: 100,
     text: 'Designs',
   },
   {
-    icon: Layout,
-    number: 70, // Changed to number for animation
+    icon: GraduationCap, // More relevant - represents educational institutions
+    number: 70,
     text: 'Institutions collaborated',
   },
   {
-    icon: BarChart,
-    number: 30, // Changed to number for animation
+    icon: Users, // More relevant - represents group of mentors
+    number: 30,
     text: 'Mentors onboard',
   },
 ];

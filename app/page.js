@@ -10,6 +10,7 @@ import Footer from "./pages/home/sections/footer";
 import College from "./pages/home/sections/college"
 import Partner from "./pages/home/sections/partners"
 import  ValuesSection from "./pages/home/sections/aboutus"
+import Stats from "./pages/home/sections/stats"
 
 export default function Home1() {
   return (
@@ -20,6 +21,7 @@ export default function Home1() {
     <PartnersPage/>
     <Partner/>
     <TrustPage/>
+    <Stats/>
     <ValuesSection/>
     {/* <CaseStudies/> */}
     <Testimonials/>

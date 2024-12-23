@@ -1,4 +1,16 @@
+'use client'
+import { useState } from 'react';
+
 export default function Component() {
+    const [showPopup, setShowPopup] = useState(false);
+    const [popupMessage, setPopupMessage] = useState('');
+
+    const handlePopup = (message) => {
+      setPopupMessage(message);
+      setShowPopup(true);
+      setTimeout(() => setShowPopup(false), 3000);
+    };
+
     return (
       <footer className="bg-[#e6f0ff] py-12 px-6">
         <div className="max-w-6xl mx-auto">
@@ -38,24 +50,59 @@ export default function Component() {
             <div className="space-y-4">
               <h3 className="font-semibold">Student Corner</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 hover:text-gray-900">Internships</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-gray-900">Programs</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-gray-900">Sponsorship</a></li>
+                <li>
+                  <button 
+                    onClick={() => handlePopup("Currently not hiring. You can drop your resume at support@simplifiedschool.online for future notifications.")}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    Internships
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => handlePopup("Currently not hiring. You can drop your resume at support@simplifiedschool.online for future notifications.")}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    Programs
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => handlePopup("Currently not hiring. You can drop your resume at support@simplifiedschool.online for future notifications.")}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    Sponsorship
+                  </button>
+                </li>
               </ul>
             </div>
   
             <div className="space-y-4">
               <h3 className="font-semibold">About Us</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 hover:text-gray-900">Company</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-gray-900">Careers</a></li>
+                <li>
+                  <button
+                    onClick={() => handlePopup("Currently not hiring. You can drop your resume at support@simplifiedschool.online for future notifications.")}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    Company
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => handlePopup("Currently not hiring. You can drop your resume at support@simplifiedschool.online for future notifications.")}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    Careers
+                  </button>
+                </li>
               </ul>
             </div>
   
             <div className="space-y-4">
               <h3 className="font-semibold">Resources</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 hover:text-gray-900">Social Guide</a></li>
+                <li><a href="/pages/skillbank" className="text-gray-600 hover:text-gray-900">Skill Guide</a></li>
                 <li><a href="#" className="text-gray-600 hover:text-gray-900">Blog</a></li>
               </ul>
             </div>
@@ -88,6 +135,14 @@ export default function Component() {
           <div className="mt-12 text-center text-gray-600">
             <p>©AccCV 2024</p>
           </div>
+
+          {showPopup && (
+            <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+              <div className="bg-white text-black p-8 rounded-lg shadow-lg max-w-md w-full mx-4">
+                {popupMessage}
+              </div>
+            </div>
+          )}
         </div>
       </footer>
     )

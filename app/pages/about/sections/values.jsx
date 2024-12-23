@@ -1,36 +1,36 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Badge, Users, Network, Zap, Wifi, Bell } from 'lucide-react'
+import { Rocket, PenTool, Cpu, UserCheck, Target, GraduationCap } from 'lucide-react'
 
 const values = [
   {
-    icon: Badge,
+    icon: Rocket,
     title: "Empowering Potential",
     description: "We believe in unlocking the unique potential of every candidate, ensuring they shine in their professional journey. Our expert team helps you showcase your true capabilities and stand out from the crowd."
   },
   {
-    icon: Users,
+    icon: PenTool,
     title: "Excellence in Craftsmanship", 
     description: "Every resume we create is a masterpiece—tailored, polished, and crafted to perfection. We combine industry expertise with meticulous attention to detail to create resumes that make lasting impressions."
   },
   {
-    icon: Network,
+    icon: Cpu,
     title: "Innovation at Core",
     description: "We leverage cutting-edge AI and expert knowledge to deliver resumes that stand out in a competitive market. Our innovative approach ensures your resume stays ahead of industry trends."
   },
   {
-    icon: Zap,
+    icon: UserCheck,
     title: "Personalized Approach",
     description: "Each resume is as unique as the individual, built with attention to personality, skills, and aspirations. We take time to understand your story and craft a resume that authentically represents you."
   },
   {
-    icon: Wifi,
+    icon: Target,
     title: "Commitment to Success",
     description: "Your success is our mission, and we're dedicated to helping you land your dream job. We provide ongoing support and guidance throughout your professional journey."
   },
   {
-    icon: Bell,
+    icon: GraduationCap,
     title: "Collaboration with Institutions",
     description: "We proudly partner with colleges and placement agencies to empower students at a larger scale. Our institutional partnerships help bridge the gap between education and employment."
   }
@@ -87,9 +87,10 @@ export default function Component() {
               variants={itemVariants}
               whileHover={{ 
                 scale: 1.02,
+                backgroundColor: "#e6f0ff",
                 transition: { duration: 0.2 }
               }}
-              className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all"
             >
               <div className="flex flex-col items-center text-center">
                 <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">

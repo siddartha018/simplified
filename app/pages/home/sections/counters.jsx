@@ -7,8 +7,8 @@ import { useInView } from 'react-intersection-observer';
 
 const skills = [
   { name: 'AcoCV', percentage: 98, color: 'from-[#ff6b6b] to-[#ff8787]' },
-  { name: 'Kanva', percentage: 30, color: 'from-[#4dabf7] to-[#74c0fc]' },
-  { name: 'Ms Word', percentage: 10, color: 'from-[#37b24d] to-[#40c057]' },
+  { name: 'Graphic Design Tool', percentage: 30, color: 'from-[#4dabf7] to-[#74c0fc]' },
+  { name: 'Word', percentage: 10, color: 'from-[#37b24d] to-[#40c057]' },
 ];
 
 const colleges = Array(8).fill('/placeholder.svg?height=80&width=80');

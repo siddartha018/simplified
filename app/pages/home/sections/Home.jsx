@@ -31,7 +31,7 @@ const courseCards = [
     students: 40,
     price: 75,
     originalPrice: 130,
-    description: "A resume that is better than any graphic you’ve ever designed"
+    description: "A resume that is better than any graphic you've ever designed"
   }
 ];
 
@@ -44,6 +44,15 @@ const LandingPage = () => {
   const [isTyping, setIsTyping] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
+  // Auto change cards every 1 second
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentCard((prev) => (prev + 1) % courseCards.length);
+    }, 9000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   useEffect(() => {
     let timeout;
     const currentProfession = professions[professionIndex];
@@ -54,7 +63,7 @@ const LandingPage = () => {
           setProfession(currentProfession.slice(0, profession.length + 1));
         }, 100);
       } else {
-        timeout = setTimeout(() => setIsTyping(false), 2000);
+        timeout = setTimeout(() => setIsTyping(false), 5000);
       }
     } else {
       if (profession.length > 0) {
@@ -143,11 +152,11 @@ const LandingPage = () => {
       </AnimatePresence>
 
       {/* Hero Section */}
-      <main className="px-4 sm:px-6 py-12 w-full max-w-full mx-auto md:grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-        <div className="space-y-8 text-center md:text-left mb-12 md:mb-0">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+      <main className="px-4 sm:px-6 py-12 w-full max-w-full mx-auto md:grid md:grid-cols-2 gap-8 md:gap-12 items-center text-center">
+        <div className="space-y-8 mb-12 md:mb-0">
+          <h1 className="ml-8 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-center">
             You Deserve a{" "}
-            <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">
+            <span className="text-black">
               Stunning
             </span>{" "}
             Resume 
@@ -162,32 +171,32 @@ const LandingPage = () => {
             |
           </h2>
 
-          <div className="flex items-center justify-center md:justify-start gap-4">
-            <div className="flex -space-x-4">
-              <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+          <div className="flex items-center justify-center gap-4">
+            <div className="flex -space-x-3">
+              <div className="w-10 h-10 rounded-full border-2 border-white overflow-hidden">
                 <Image
                   src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpahVq7HJTNAk5Vqaz225gFyro8fMEMEqjBA&s"
                   alt="User 1"
-                  width={48}
-                  height={48}
-                  className="object-cover"
-                />
-              </div>
-              <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
-                <Image
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_yYmqglwWA3MVulz1SfE-ONlEM8LMeaLsrw&s"
-                  alt="User 2" 
-                  width={96}
-                  height={96}
+                  width={80}
+                  height={80}
                   className="object-cover w-full h-full"
                 />
               </div>
-              <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+              <div className="w-10 h-10 rounded-full border-2 border-white overflow-hidden">
+                <Image
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_yYmqglwWA3MVulz1SfE-ONlEM8LMeaLsrw&s"
+                  alt="User 2" 
+                  width={80}
+                  height={80}
+                  className="object-cover w-full h-full"
+                />
+              </div>
+              <div className="w-10 h-10 rounded-full border-2 border-white overflow-hidden">
                 <Image
                   src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPzjgevEc0MAVfM4hSdQkUU9HRKMdBh8ItHA&s"
                   alt="User 3"
-                  width={96}
-                  height={96}
+                  width={80}
+                  height={80}
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -197,14 +206,14 @@ const LandingPage = () => {
 
           <button 
             onClick={() => window.location.href = '/pages/resume'}
-            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-2 text-lg font-semibold shadow-lg"
+            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-4 text-lg font-semibold shadow-lg" // Increased gap from 2 to 4
           >
             Explore Now
-            <div className="w-2 h-2 bg-white rounded-full animate-ping" />
+            <div className="w-2 h-2 bg-white rounded-full animate-ping" style={{ marginLeft: '8px' }} /> 
           </button>
         </div>
 
-        <div className="relative w-full max-w-md mx-auto md:ml-auto">
+        <div className="relative w-full max-w-md mx-auto">
           <div className="relative h-[500px] sm:h-[600px]">
             {courseCards.map((card, index) => {
               const isCurrentCard = index === currentCard;
@@ -217,7 +226,7 @@ const LandingPage = () => {
                   style={{ 
                     zIndex: 3 - offset,
                     transformOrigin: 'center bottom',
-                    top: offset === 1 ? -40 : offset === 2 ? -80 : 0,
+                    top: offset === 1 ? -20 : offset === 2 ? -40 : 0,
                     right: offset > 0 ? -20 * offset : 0,
                   }}
                   animate={{
@@ -226,57 +235,57 @@ const LandingPage = () => {
                     rotateX: offset * 5,
                   }}
                   transition={{
-                    duration: 0.3,
-                    ease: "easeInOut"
+                    duration: 2,
+                    ease: "backOut"
                   }}
                 >
-                  <div className="bg-white rounded-3xl shadow-lg p-4 sm:p-6">
-                    <div className="relative rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-purple-500 to-purple-700">
+                  <div className="bg-white rounded-3xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 p-4 sm:p-6 backdrop-blur-sm bg-white/90">
+                    <div className="relative rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
                       <Image
                         src={card.image}
                         alt="Course thumbnail"
                         width={400}
                         height={300}
-                        className="object-cover"
+                        className="object-cover transform hover:scale-110 transition-transform duration-500"
                       />
-                      <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      <div className="absolute top-4 right-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
                         -40% Off
                       </div>
                     </div>
 
                     <div className="space-y-4">
                       <div className="flex justify-between text-sm text-gray-600">
-                        <div className="flex items-center gap-2">
-                          <div className="w-4 h-4 border rounded" />
+                        <div className="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full">
+                          <div className="w-4 h-4 bg-indigo-500 rounded-full animate-pulse" />
                           {card.lessons} Lessons
                         </div>
-                        <div className="flex items-center gap-2">
-                          <div className="w-4 h-4 border rounded" />
+                        <div className="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full">
+                          <div className="w-4 h-4 bg-pink-500 rounded-full animate-pulse" />
                           {card.students} students
                         </div>
                       </div>
 
-                      <h2 className="text-2xl font-bold">{card.title}</h2>
-                      <p className="text-gray-600">{card.description}</p>
+                      <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">{card.title}</h2>
+                      <p className="text-gray-600 leading-relaxed">{card.description}</p>
 
                       <div className="flex items-center gap-2">
                         {Array(5).fill(null).map((_, i) => (
-                          <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                          <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400 animate-bounce" style={{animationDelay: `${i * 0.1}s`}} />
                         ))}
-                        <span className="text-gray-600">(Reviews)</span>
+                        <span className="text-gray-600 font-medium">(5.0)</span>
                       </div>
 
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                         <div className="flex items-center gap-2">
-                          <span className="text-2xl font-bold">${card.price}</span>
-                          <span className="text-gray-400 line-through">${card.originalPrice}</span>
+                          <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">${card.price}</span>
+                          <span className="text-gray-400 line-through text-lg">${card.originalPrice}</span>
                         </div>
                         <Link
                           href="#"
-                          className="text-blue-500 hover:text-blue-700 flex items-center gap-2 font-semibold"
+                          className="px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-full hover:from-blue-600 hover:to-indigo-600 transition-all duration-300 flex items-center gap-2 font-semibold shadow-md hover:shadow-lg"
                         >
                           Learn More
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRight className="w-4 h-4 animate-pulse" />
                         </Link>
                       </div>
                     </div>
@@ -286,25 +295,27 @@ const LandingPage = () => {
             })}
           </div>
 
-          <div className="absolute bottom-[-40px] left-1/2 transform -translate-x-1/2 flex gap-4">
+          <div className="flex justify-center gap-4 mt-12 md:mt-0"> {/* Increased mobile margin from mt-8 to mt-12 */}
             <button 
               onClick={prevCard}
-              className="p-4 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors"
+              className="p-4 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors flex items-center justify-center"
+              aria-label="Previous Card"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-6 h-6 text-blue-600" />
             </button>
             <button 
               onClick={nextCard}
-              className="p-4 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors"
+              className="p-4 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors flex items-center justify-center"
+              aria-label="Next Card"
             >
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-6 h-6 text-blue-600" />
             </button>
           </div>
         </div>
       </main>
 
       {/* Decorative Star */}
-      <div className="fixed bottom-8 left-8 z-40">
+      {/* <div className="fixed bottom-8 left-8 z-40">
         <motion.div 
           animate={{ 
             rotate: 360,
@@ -320,10 +331,9 @@ const LandingPage = () => {
             />
           </svg>
         </motion.div>
-      </div>
+      </div> */}
     </div>
   );
 };
 
 export default LandingPage;
-

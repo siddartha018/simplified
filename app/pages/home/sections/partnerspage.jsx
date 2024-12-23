@@ -83,8 +83,14 @@ export default function IndustriesAndPartners() {
                     visible: { opacity: 1, y: 0 },
                   }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="flex flex-col items-center text-center p-4 sm:p-8 group"
+                  whileHover={{ 
+                    scale: 1.05,
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    transition: {
+                      duration: 0.1 
+                    }
+                  }}
+                  className="flex flex-col items-center text-center p-4 sm:p-8 group rounded-lg hover:bg-opacity-10 transition-all duration-300"
                 >
                   <div className="w-12 h-12 sm:w-16 sm:h-16 mb-3 sm:mb-4 flex items-center justify-center">
                     <Image 

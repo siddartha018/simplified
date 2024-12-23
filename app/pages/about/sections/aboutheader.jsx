@@ -13,7 +13,7 @@ export default function Component() {
   }
 
   return (
-    <div className="min-h-[50vh] bg-[#e6f0ff]">
+    <div className="min-h-[30vh] bg-[#e6f0ff]">
       <header className="bg-white">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
@@ -128,14 +128,14 @@ export default function Component() {
       </AnimatePresence>
 
       {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center space-y-4"
+          className="text-center space-y-3"
         >
-          <h1 className="text-6xl font-bold text-gray-900">About Us</h1>
+          <h1 className="text-5xl font-bold text-gray-900">About Us</h1>
           <nav className="flex justify-center items-center space-x-2 text-gray-600">
             <Link href="#" className="hover:text-gray-900 transition-colors">
               Home
